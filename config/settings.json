@@ -1,0 +1,345 @@
+{
+    "log_owo_responses": true,
+    "owo_response_timeout_seconds": 12.0,
+    "max_response_retries": 2,
+    "stall_recovery_seconds": 90.0,
+    "core": {
+        "prefix": "owo ",
+        "monitor_bot_id": "408785106942164992",
+        "user_id": ""
+    },
+    "multi_account": {
+        "wave_size": 10,
+        "wave_delay": [
+            3.0,
+            6.0
+        ],
+        "stagger_delay": [
+            1.5,
+            3.5
+        ],
+        "first_send_stagger_step": 4.0,
+        "first_send_stagger_cap": 120.0
+    },
+    "stealth": {
+        "typing_enabled": false,
+        "speed_preset": "medium",
+        "speed_custom": {
+            "enabled": false,
+            "reaction_min": 0.4,
+            "reaction_max": 1.0,
+            "key_delay_min": 0.02,
+            "key_delay_max": 0.05,
+            "mistake_rate": 0.02,
+            "enter_delay_min": 0.3,
+            "enter_delay_max": 0.6
+        },
+        "human_break": {
+            "enabled": true,
+            "interval_min": 45,
+            "duration_min": 10
+        }
+    },
+    "security": {
+        "enabled": true,
+        "open_captcha_url_on_pc": false,
+        "open_captcha_url_on_mobile": false,
+        "manual_solve_timeout_seconds": 600,
+        "notifications": {
+            "enabled": true,
+            "desktop": {
+                "enabled": true,
+                "title": "Neura Security Alert"
+            },
+            "mobile": {
+                "enabled": true,
+                "vibrate": {
+                    "enabled": true,
+                    "time": 0.5
+                },
+                "toast": {
+                    "enabled": true,
+                    "bg_color": "black",
+                    "text_color": "white",
+                    "position": "middle"
+                },
+                "tts": {
+                    "enabled": false
+                }
+            }
+        },
+        "captcha_solver": {
+            "enabled": true,
+            "tiered": true,
+            "service": "tiered",
+            "api_key": "",
+            "yescaptcha_api_key": "",
+            "captchaly_api_key": "",
+            "anticaptcha_api_key": "",
+            "nopecha_api_key": "",
+            "capsolver_api_key": "",
+            "use_global_api_key": true,
+            "tier_retries": 3,
+            "image_captcha_max_retries": 2,
+            "image_captcha_verify_timeout_sec": 25
+        }
+    },
+    "webhook": {
+        "enabled": true,
+        "url": "",
+        "username": "Neura-Self",
+        "avatar_url": "https://i.pinimg.com/736x/83/8c/82/838c82f5f0020a98490053c34a6548f4.jpg",
+        "ping_on_captcha": false,
+        "ping_user_id": "",
+        "pet_ranks": [
+            "S",
+            "L",
+            "F",
+            "H",
+            "d",
+            "B"
+        ],
+        "events": {
+            "rare_pet": true,
+            "captcha": true,
+            "daily": true,
+            "boss": true,
+            "rare_boxes": true,
+            "vote": true
+        }
+    },
+    "auto_vote": {
+        "enabled": false,
+        "cooldown_hours": [
+            12,
+            14
+        ],
+        "jitter_seconds": [
+            60,
+            600
+        ],
+        "fleet_stagger_seconds": [
+            15,
+            45
+        ],
+        "use_account_proxy": true,
+        "proxy": "",
+        "turnstile_service": "",
+        "yescaptcha_api_key": "",
+        "captchaly_api_key": "",
+        "capsolver_api_key": "",
+        "turnstile_retries": 3,
+        "max_captcha_retries": 5
+    },
+    "reactionBot": {
+        "enabled": false,
+        "hunt_and_battle": false,
+        "owo": false,
+        "pray_and_curse": false,
+        "cooldown": [
+            0.5,
+            1.0
+        ]
+    },
+    "level_grind": {
+        "enabled": false,
+        "cooldown": [
+            60,
+            90
+        ],
+        "min_length": 10,
+        "max_length": 100
+    },
+    "utilities": {
+        "autochannel": {
+            "enabled": false,
+            "cooldown": [
+                300,
+                350
+            ],
+            "channels": []
+        }
+    },
+    "gambling": {
+        "min_balance": 0,
+        "max_balance": 1000000,
+        "bet_strategy": "flat",
+        "max_bet": 10000
+    },
+    "commands": {
+        "owo": {
+            "enabled": true,
+            "cooldown": [
+                10,
+                13
+            ]
+        },
+        "hunt": {
+            "enabled": true,
+            "cooldown": [
+                15,
+                18
+            ],
+            "use_shortform": false
+        },
+        "battle": {
+            "enabled": true,
+            "cooldown": [
+                15,
+                18
+            ],
+            "use_shortform": false
+        },
+        "curse": {
+            "enabled": false,
+            "cooldown": [
+                305,
+                310
+            ],
+            "targets": [],
+            "ping": true
+        },
+        "pray": {
+            "enabled": false,
+            "cooldown": [
+                305,
+                310
+            ],
+            "targets": [],
+            "ping": true
+        },
+        "cookie": {
+            "enabled": false,
+            "id": ""
+        },
+        "daily": {
+            "enabled": true
+        },
+        "check_balance": {
+            "enabled": true,
+            "sync_on_startup": true,
+            "cooldown": [
+                600,
+                900
+            ]
+        },
+        "coinflip": {
+            "enabled": false,
+            "amount": 100,
+            "side": "h",
+            "use_shortform": false
+        },
+        "slots": {
+            "enabled": false,
+            "amount": 10
+        },
+        "blackjack": {
+            "enabled": false,
+            "amount": 50,
+            "use_shortform": false
+        },
+        "sell_sac": {
+            "sell": {
+                "enabled": false,
+                "interval_min": 20,
+                "type": "all"
+            },
+            "sacrifice": {
+                "enabled": false,
+                "interval_min": 60,
+                "type": "all",
+                "use_shortform": false
+            }
+        },
+        "gems": {
+            "enabled": true,
+            "use_gems_set": false,
+            "order": {
+                "lowestToHighest": false
+            },
+            "tiers": {
+                "common": true,
+                "uncommon": true,
+                "rare": true,
+                "epic": true,
+                "mythical": true,
+                "legendary": false,
+                "fabled": false
+            },
+            "types": {
+                "huntGem": true,
+                "empoweredGem": true,
+                "luckyGem": true,
+                "specialGem": false
+            }
+        },
+        "giveaway": {
+            "enabled": false,
+            "channels": [],
+            "join_delay": [
+                40,
+                100
+            ],
+            "backfill_limit": 6
+        },
+        "huntbot": {
+            "enabled": false,
+            "cash_to_spend": 15000,
+            "upgrade": {
+                "enabled": false,
+                "priorities": {
+                    "efficiency": 8,
+                    "duration": 4,
+                    "cost": 10,
+                    "gain": 8,
+                    "exp": 3,
+                    "radar": 1
+                }
+            }
+        },
+        "open": {
+            "enabled": false,
+            "crate": {
+                "enabled": false,
+                "type": "all"
+            },
+            "lootbox": {
+                "enabled": false,
+                "type": "all"
+            }
+        },
+        "quest": {
+            "enabled": true,
+            "interval_h": 6,
+            "auto_claim": true,
+            "use_alt_account": false
+        },
+        "rpp": {
+            "enabled": false,
+            "interval_s": 60,
+            "active_commands": [
+                "run",
+                "pup",
+                "piku"
+            ]
+        },
+        "shop": {
+            "enabled": false,
+            "cooldown": 3600,
+            "itemsToBuy": []
+        },
+        "boss": {
+            "enabled": true,
+            "join_chance": 100,
+            "join_all_guilds": false,
+            "ignore_all_guilds": false,
+            "allowed_guilds": [],
+            "ignore_guilds": [],
+            "enable_boss_channel": false,
+            "boss_channel": [],
+            "all_in_enabled": false,
+            "all_in_guilds": [],
+            "no_ticket_cooldown_seconds": 3600
+        }
+    }
+}

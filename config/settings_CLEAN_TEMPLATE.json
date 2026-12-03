@@ -1,0 +1,252 @@
+{
+    "general": {
+        "prefix": "owo ",
+        "typing_enabled": true,
+        "typing_speed": "medium",
+        "human_breaks": {
+            "enabled": true,
+            "every_minutes": 45,
+            "duration_minutes": 10
+        },
+        "reaction_bot": {
+            "enabled": false,
+            "hunt_and_battle": false,
+            "owo": false,
+            "pray_and_curse": false,
+            "cooldown": [
+                0.5,
+                1.0
+            ]
+        }
+    },
+    "farming": {
+        "hunt": {
+            "enabled": true,
+            "cooldown": [
+                15,
+                18
+            ]
+        },
+        "battle": {
+            "enabled": true,
+            "cooldown": [
+                15,
+                18
+            ]
+        },
+        "owo": {
+            "enabled": true,
+            "cooldown": [
+                10,
+                13
+            ]
+        },
+        "huntbot": {
+            "enabled": false,
+            "cash_to_spend": 15000,
+            "upgrade": {
+                "enabled": false,
+                "priorities": {
+                    "efficiency": 8,
+                    "duration": 4,
+                    "cost": 10,
+                    "gain": 8,
+                    "exp": 3,
+                    "radar": 1
+                }
+            }
+        },
+        "gems": {
+            "enabled": true,
+            "use_gems_set": false,
+            "lowest_to_highest": false,
+            "tiers": {
+                "common": true,
+                "uncommon": true,
+                "rare": true,
+                "epic": true,
+                "mythical": true,
+                "legendary": false,
+                "fabled": false
+            },
+            "types": {
+                "huntGem": true,
+                "empoweredGem": true,
+                "luckyGem": true,
+                "specialGem": false
+            }
+        },
+        "quests": {
+            "enabled": true,
+            "interval_hours": 6,
+            "auto_claim": true,
+            "use_alt_account": false
+        },
+        "crates": {
+            "enabled": false,
+            "open_crates": false,
+            "crate_amount": "all",
+            "open_lootboxes": false,
+            "lootbox_amount": "all"
+        },
+        "sell_sacrifice": {
+            "sell_enabled": false,
+            "sell_interval_min": 20,
+            "sell_type": "all",
+            "sacrifice_enabled": false,
+            "sacrifice_interval_min": 60,
+            "sacrifice_type": "all"
+        },
+        "shop": {
+            "enabled": false,
+            "cooldown": 3600,
+            "items_to_buy": []
+        }
+    },
+    "social_and_routines": {
+        "daily": {
+            "enabled": true
+        },
+        "cookie": {
+            "enabled": false,
+            "target_id": ""
+        },
+        "pray": {
+            "enabled": false,
+            "cooldown": [
+                305,
+                310
+            ],
+            "targets": [],
+            "ping": true
+        },
+        "curse": {
+            "enabled": false,
+            "cooldown": [
+                305,
+                310
+            ],
+            "targets": [],
+            "ping": true
+        },
+        "rpp": {
+            "enabled": false,
+            "interval_s": 60,
+            "active_commands": [
+                "run",
+                "pup",
+                "piku"
+            ]
+        },
+        "level_chat": {
+            "enabled": true,
+            "cooldown": [
+                60,
+                90
+            ]
+        },
+        "auto_vote": {
+            "enabled": true,
+            "cooldown_hours": [
+                12,
+                14
+            ],
+            "jitter_seconds": [
+                60,
+                600
+            ],
+            "use_account_proxy": true,
+            "proxy": "",
+            "turnstile_service": ""
+        },
+        "giveaway": {
+            "enabled": false,
+            "channels": [],
+            "join_delay": [
+                40,
+                100
+            ],
+            "backfill_limit": 6
+        },
+        "boss": {
+            "enabled": true,
+            "join_chance": 100,
+            "join_all_guilds": false,
+            "ignore_all_guilds": false,
+            "allowed_guilds": [],
+            "ignore_guilds": [],
+            "enable_boss_channel": false,
+            "boss_channel": [],
+            "all_in_enabled": false,
+            "all_in_guilds": []
+        },
+        "channel_switch": {
+            "enabled": false,
+            "cooldown": [
+                300,
+                350
+            ],
+            "channels": []
+        }
+    },
+    "gambling": {
+        "min_balance": 0,
+        "max_balance": 1000000,
+        "bet_strategy": "flat",
+        "max_bet": 10000,
+        "coinflip": {
+            "enabled": false,
+            "amount": 100,
+            "side": "h"
+        },
+        "slots": {
+            "enabled": false,
+            "amount": 10
+        },
+        "blackjack": {
+            "enabled": false,
+            "amount": 50
+        }
+    },
+    "captcha_and_security": {
+        "enabled": true,
+        "auto_solve": true,
+        "tiered": true,
+        "service": "tiered",
+        "api_keys": {
+            "yescaptcha": "",
+            "captchaly": "",
+            "capsolver": "",
+            "anticaptcha": "",
+            "nopecha": ""
+        },
+        "desktop_notifications": true,
+        "open_captcha_url_on_pc": false,
+        "open_captcha_url_on_mobile": false
+    },
+    "webhook": {
+        "enabled": true,
+        "url": "",
+        "username": "Neura-Self",
+        "avatar_url": "https://i.pinimg.com/736x/83/8c/82/838c82f5f0020a98490053c34a6548f4.jpg",
+        "ping_on_captcha": false,
+        "ping_user_id": "",
+        "pet_ranks": [
+            "S",
+            "L",
+            "F",
+            "H",
+            "d",
+            "B"
+        ],
+        "events": {
+            "rare_pet": true,
+            "captcha": true,
+            "daily": true,
+            "boss": true,
+            "rare_boxes": true,
+            "vote": true
+        }
+    },
+    "advanced_overrides": {}
+}

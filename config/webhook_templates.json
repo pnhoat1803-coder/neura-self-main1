@@ -1,0 +1,70 @@
+{
+  "_comment": "Neura-Self Webhook Templates — Crimson Red Edition",
+  "version": "3.0.0",
+  "identity": {
+    "username": "Neura-Self",
+    "avatar_url": "https://i.pinimg.com/736x/83/8c/82/838c82f5f0020a98490053c34a6548f4.jpg",
+    "color": "#DC2626"
+  },
+  "templates": {
+    "system_startup": {
+      "title": "🚀 Neura-Self • Hệ Thống Đã Khởi Động",
+      "description": "▸ **Tài khoản đang chạy:** `{active_count}` tài khoản ({account_names})\n▸ **Thời gian bắt đầu:** `{start_time}` (<t:{start_epoch}:R>)",
+      "content": "",
+      "color": "#DC2626",
+      "footer": "Neura-Self • Startup Monitor"
+    },
+    "rare_pet": {
+      "title": "{rank_emoji} Bắt Được Pet Hiếm [{rank_code}]",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Pet & Dòng:** {rank_emoji} **{pet_name}** (`Dòng {rank_code} - {rank_label}`)\n▸ **Thời gian:** `{current_time}`",
+      "content": "",
+      "color": "#DC2626",
+      "thumbnail": "{animal_image_url}",
+      "footer": "Neura-Self • Rare Pet Alert"
+    },
+    "captcha": {
+      "title": "🚨 Cảnh Báo Captcha — {username}",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Loại xác minh:** `{captcha_type}`\n▸ **Liên kết / Xử lý:** {action_detail}\n▸ **Thời gian:** `{current_time}`",
+      "content": "",
+      "color": "#DC2626",
+      "image": "attachment://captcha.png",
+      "footer": "Neura-Self • Security Guard"
+    },
+    "daily": {
+      "title": "📅 Đã Nhận Daily Thành Công",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Phần thưởng:** {daily_reward}\n▸ **Thời gian:** `{current_time}`",
+      "content": "",
+      "color": "#DC2626",
+      "footer": "Neura-Self • Daily Tracker"
+    },
+    "boss": {
+      "title": "⚔️ Đã Nhận Đánh Boss",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Trạng thái:** Đã tham gia trận Boss thành công\n▸ **Thời gian:** `{current_time}`",
+      "content": "",
+      "color": "#DC2626",
+      "footer": "Neura-Self • Boss Tracker"
+    },
+    "rare_boxes": {
+      "title": "{item_emoji} Nhận Được Vật Phẩm Quý",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Vật phẩm:** {item_emoji} **{item_name}**\n▸ **Nguồn nhận:** {drop_source}\n▸ **Thời gian:** `{current_time}`",
+      "content": "",
+      "color": "#DC2626",
+      "footer": "Neura-Self • Drop Alert"
+    },
+    "vote": {
+      "title": "🗳️ Đã Vote Thành Công",
+      "description": "▸ **Tài khoản:** `{username}` (<@{userid}>)\n▸ **Lượt Vote:** `#{vote_number}`\n▸ **Thời gian Vote:** `{vote_time}` (<t:{vote_epoch}:R>)",
+      "content": "",
+      "color": "#DC2626",
+      "footer": "Neura-Self • Vote Tracker"
+    }
+  },
+  "discord_limits": {
+    "embed_title_max": 256,
+    "embed_description_max": 4096,
+    "embed_field_name_max": 256,
+    "embed_field_value_max": 1024,
+    "embed_max_fields": 25,
+    "embed_total_chars_max": 6000
+  }
+}
