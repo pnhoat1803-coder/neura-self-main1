@@ -1,0 +1,264 @@
+/*
+ * This file is part of NeuraSelf-UwU.
+ * Copyright (c) 2025-Present Routo
+ *
+ * NeuraSelf-UwU is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+:root {
+    /* Crimson Brand Accents */
+    --primary: #E11D48;
+    --primary-hover: #F43F5E;
+    --primary-deep: #9F1239;
+    --primary-gradient: linear-gradient(135deg, #E11D48 0%, #9F1239 100%);
+    --primary-dim: rgba(225, 29, 72, 0.15);
+    --primary-border: rgba(244, 63, 94, 0.48);
+    --primary-glow: 0 0 24px rgba(225, 29, 72, 0.24);
+
+    /* Deep Obsidian Surfaces */
+    --bg-dark: #08080B;
+    --bg-surface: #0C0B10;
+    --bg-card: #131118;
+    --bg-elevated: #191620;
+    --bg-input: #0D0B12;
+
+    /* High-Contrast Typography */
+    --text-main: #F8FAFC;
+    --text-secondary: #D4D4D8;
+    --text-muted: #A1A1AA;
+    --text-dim: #71717A;
+
+    /* Crimson-Tinted Borders */
+    --border: rgba(239, 68, 68, 0.16);
+    --border-strong: rgba(239, 68, 68, 0.28);
+
+    /* Clear Semantic Status Palette */
+    --success: #10B981;
+    --success-dim: rgba(16, 185, 129, 0.15);
+    --warning: #F59E0B;
+    --warning-dim: rgba(245, 158, 11, 0.15);
+    --danger: #FF2A4B;
+    --danger-dim: rgba(255, 42, 75, 0.16);
+    --info: #38BDF8;
+    --info-dim: rgba(56, 189, 248, 0.15);
+
+    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Gem Tier Colors */
+    --common: #D97706;
+    --common-glow: rgba(217, 119, 6, 0.25);
+    --uncommon: #10B981;
+    --uncommon-glow: rgba(16, 185, 129, 0.3);
+    --rare: #EAB308;
+    --rare-glow: rgba(234, 179, 8, 0.32);
+    --epic: #3B82F6;
+    --epic-glow: rgba(59, 130, 246, 0.36);
+    --mythic: #A855F7;
+    --mythic-glow: rgba(168, 85, 247, 0.4);
+    --legendary: #F59E0B;
+    --legendary-glow: rgba(245, 158, 11, 0.44);
+    --fabled: #06B6D4;
+    --fabled-glow: rgba(6, 182, 212, 0.46);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(ellipse 60% 40% at 80% 0%, rgba(225, 29, 72, 0.09) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 45% at 10% 100%, rgba(159, 18, 57, 0.08) 0%, transparent 65%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(12, 11, 16, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(239, 68, 68, 0.24);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 63, 94, 0.56);
+}
+
+/* Core Motion Keyframes (60fps GPU-friendly transform & opacity) */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    }
+    55% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes crimsonAlertPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 42, 75, 0.6);
+    }
+    55% {
+        box-shadow: 0 0 0 7px rgba(255, 42, 75, 0);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(24px) scale(0.96);
+    }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Staggered view & card entrance — ONLY active during tab mount/switch (.view-entering) */
+.view.view-entering {
+    animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.view.view-entering .kpi-card,
+.view.view-entering .account-picker-card,
+.view.view-entering .proxy-stat-card,
+.view.view-entering .sec-account-card,
+.view.view-entering .chart-box,
+.view.view-entering .panel-card,
+.view.view-entering .settings-mode-card {
+    animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.view.view-entering .kpi-card:nth-child(2),
+.view.view-entering .account-picker-card:nth-child(2),
+.view.view-entering .proxy-stat-card:nth-child(2),
+.view.view-entering .sec-account-card:nth-child(2),
+.view.view-entering .chart-box:nth-child(2) { animation-delay: 45ms; }
+
+.view.view-entering .kpi-card:nth-child(3),
+.view.view-entering .account-picker-card:nth-child(3),
+.view.view-entering .proxy-stat-card:nth-child(3),
+.view.view-entering .sec-account-card:nth-child(3) { animation-delay: 90ms; }
+
+.view.view-entering .kpi-card:nth-child(4),
+.view.view-entering .account-picker-card:nth-child(4),
+.view.view-entering .proxy-stat-card:nth-child(4),
+.view.view-entering .sec-account-card:nth-child(4) { animation-delay: 135ms; }
+
+.view.view-entering .kpi-card:nth-child(5),
+.view.view-entering .account-picker-card:nth-child(5),
+.view.view-entering .proxy-stat-card:nth-child(5) { animation-delay: 180ms; }
+
+.view.view-entering .kpi-card:nth-child(6),
+.view.view-entering .account-picker-card:nth-child(6) { animation-delay: 225ms; }
+
+.skeleton-card {
+    height: 148px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton-row {
+    height: 64px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

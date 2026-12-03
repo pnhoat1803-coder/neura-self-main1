@@ -1,0 +1,752 @@
+<!--
+  This file is part of NeuraSelf-UwU.
+  Copyright (c) 2025-Present Routo
+
+  NeuraSelf-UwU is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  You should have received a copy of the GNU General Public License
+  along with NeuraSelf-UwU. If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraSelf — Fleet Dashboard</title>
+    <link rel="icon" type="image/x-icon" href="/static/assets/neura.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    <link rel="stylesheet" href="/static/css/base.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/layout.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/components.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/accounts.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/dashboard.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/config.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/proxies.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/security.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/pages/history.css?v=2.6.0">
+    <link rel="stylesheet" href="/static/css/responsive.css?v=2.6.0">
+</head>
+
+<body>
+    <!-- Sticky Unsaved Changes Guard -->
+    <div id="floating-save-bar" role="status" aria-live="polite">
+        <div class="save-bar-info">
+            <span class="save-bar-dot"></span>
+            <span class="save-bar-text" id="floating-save-text">Unsaved configuration changes</span>
+        </div>
+        <div class="save-bar-btns">
+            <button type="button" class="btn-discard-floating" onclick="discardChanges()">Discard</button>
+            <button type="button" class="btn-save-all-floating" id="floating-save-all-btn" onclick="saveToAllConfigs(this)">Apply to All</button>
+            <button type="button" class="btn-save-floating" id="floating-save-btn" onclick="saveAllConfigs(this)">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="neura-toast-stack" class="neura-toast-stack" aria-live="polite"></div>
+    <div id="neura-toast" class="neura-toast" aria-hidden="true">
+        <span class="toast-indicator"></span>
+        <span id="toast-message">Settings Saved</span>
+    </div>
+
+    <!-- Sticky Top Status Bar -->
+    <header class="top-bar-fixed">
+        <div class="top-bar-left">
+            <button type="button" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+            <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" title="Collapse sidebar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                </svg>
+            </button>
+            <div class="dash-logo-header">
+                <img src="/static/assets/neuralogo.png" alt="NeuraSelf" class="dash-logo-img">
+                <span class="dash-logo-text">NEURASELF</span>
+            </div>
+        </div>
+
+        <div class="top-bar-center">
+            <div class="fleet-health-strip" id="fleetHealthStrip" aria-label="Fleet health summary">
+                <div class="fleet-pill" title="Total online accounts">
+                    <span class="fleet-pill-label">Accounts</span>
+                    <span class="fleet-pill-value tabular-nums" id="fleet-total">0</span>
+                </div>
+                <div class="fleet-pill fleet-pill-ok" title="Active running accounts">
+                    <span class="fleet-dot ok"></span>
+                    <span class="fleet-pill-label">Active</span>
+                    <span class="fleet-pill-value tabular-nums" id="fleet-active">0</span>
+                </div>
+                <div class="fleet-pill fleet-pill-warn" title="Paused or captcha-locked accounts">
+                    <span class="fleet-dot warn"></span>
+                    <span class="fleet-pill-label">Paused / Captcha</span>
+                    <span class="fleet-pill-value tabular-nums" id="fleet-paused">0</span>
+                </div>
+                <div class="fleet-pill fleet-pill-cash" title="Combined fleet Cowoncy">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/coins.svg'); width:14px; height:14px; color: var(--warning);"></span>
+                    <span class="fleet-pill-label">Cowoncy</span>
+                    <span class="fleet-pill-value mono tabular-nums" id="fleet-cowoncy">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-bar-right">
+            <div class="live-conn-pill" id="live-conn-pill" title="Telemetry connection status">
+                <span class="live-conn-dot" id="live-conn-dot"></span>
+                <span id="live-conn-text">Live</span>
+            </div>
+            <span id="currentAccountName" class="account-name-display" title="Active selected account">No account selected</span>
+            <div id="notification-container" style="position: relative;">
+                <button type="button" id="notification-bell" class="notification-bell" onclick="toggleNotificationDropdown()" aria-label="Pending captcha notifications">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/bell.svg'); width: 20px; height: 20px;"></span>
+                    <span id="notification-badge" class="notification-badge tabular-nums" style="display:none;">0</span>
+                </button>
+                <div id="notification-dropdown" class="notification-dropdown" style="display:none;"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" onclick="toggleMobileMenu()"></div>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="appSidebar">
+            <div class="brand">
+                <img src="/static/assets/neuralogo.png" alt="NeuraSelf" class="brand-logo">
+                <div class="brand-wordmark">
+                    <span class="brand-main">NEURA</span>
+                    <span class="brand-sub">SELF</span>
+                </div>
+                <button type="button" class="mobile-sidebar-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+            </div>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a class="nav-item active" data-view="accounts" onclick="nav('accounts', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/users.svg');"></span>
+                    <span class="nav-label">Accounts</span>
+                </a>
+                <a class="nav-item" data-view="dash" onclick="nav('dash', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/chart-pie.svg');"></span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a class="nav-item" data-view="config" onclick="nav('config', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/sliders.svg');"></span>
+                    <span class="nav-label">Configuration</span>
+                </a>
+                <a class="nav-item" data-view="proxies" onclick="nav('proxies', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/layers.svg');"></span>
+                    <span class="nav-label">Proxies</span>
+                </a>
+                <a class="nav-item" data-view="security" onclick="nav('security', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/shield-halved.svg');"></span>
+                    <span class="nav-label">Security</span>
+                </a>
+                <a class="nav-item" data-view="history" onclick="nav('history', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/clock-rotate-left.svg');"></span>
+                    <span class="nav-label">History</span>
+                </a>
+                <a class="nav-item" data-view="logs" onclick="nav('logs', this)">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/terminal.svg');"></span>
+                    <span class="nav-label">Terminal</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="ping-dot" id="statusDot"></div>
+                    <span id="botStatus">STANDBY</span>
+                </div>
+                <a class="nav-item nav-logout" href="/logout">
+                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/logout.svg');"></span>
+                    <span class="nav-label">Logout</span>
+                </a>
+                <div class="social-links">
+                    <a href="https://github.com/routo-loop" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <span class="icon-svg social-btn" style="--icon: url('/static/assets/neura_icons/github.svg');" title="GitHub"></span>
+                    </a>
+                    <a href="https://discord.gg/88jNZK2hkw" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                        <span class="icon-svg social-btn" style="--icon: url('/static/assets/neura_icons/discord.svg');" title="Discord"></span>
+                    </a>
+                    <a href="https://www.youtube.com/@dev1-9?sub_confirmation=1" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <span class="icon-svg social-btn" style="--icon: url('/static/assets/neura_icons/youtube.svg');" title="YouTube"></span>
+                    </a>
+                </div>
+                <div class="version">v2.6.0 (b260)</div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <!-- Accounts Tab -->
+            <section id="accounts" class="active-view view view-entering">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Accounts Fleet</h1>
+                        <p class="accounts-page-hint">Select an active account for live telemetry and controls, or manage saved account credentials below.</p>
+                    </div>
+                    <div class="top-controls" aria-label="Fleet-wide controls">
+                        <button type="button" class="btn-control green" onclick="fleetAction('start', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/play.svg');"></span>
+                            <span class="btn-text">Start All</span>
+                        </button>
+                        <button type="button" class="btn-control red" onclick="fleetAction('stop', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/stop.svg');"></span>
+                            <span class="btn-text">Pause All</span>
+                        </button>
+                        <button type="button" class="btn-control gold" onclick="fleetAction('cash', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/coins.svg');"></span>
+                            <span class="btn-text">Sync Cash</span>
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="section-subtitle">Online Instances</h2>
+                <div id="accounts-grid" class="accounts-picker-grid">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+
+                <div class="section-header-row" style="margin-top: 28px;">
+                    <div>
+                        <h2 class="section-subtitle" style="margin: 0 0 4px;">Manage Saved Accounts</h2>
+                        <p class="accounts-page-hint" style="margin: 0;">Proxy is optional — leave direct if not needed. Restart bot after adding or editing credentials.</p>
+                    </div>
+                    <button type="button" class="btn-control green" onclick="showAccountForm()">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/plus.svg');"></span>
+                        <span class="btn-text">Add Account</span>
+                    </button>
+                </div>
+
+                <div id="account-config-list" class="account-config-list">
+                    <div class="skeleton-row"></div>
+                </div>
+
+                <div id="account-form-modal" class="proxy-modal" role="dialog" aria-modal="true" aria-labelledby="acct-form-title">
+                    <div class="proxy-modal-inner">
+                        <h3 id="acct-form-title">Add Account</h3>
+                        <input type="hidden" id="acct-form-index" value="-1">
+                        <label class="form-label" for="acct-form-name">Account Label</label>
+                        <input type="text" id="acct-form-name" class="cfg-input" placeholder="MainAccount">
+
+                        <label class="form-label" for="acct-form-token">Discord User Token</label>
+                        <div class="secret-input-group">
+                            <input type="password" id="acct-form-token" class="cfg-input" placeholder="Discord user token" autocomplete="off">
+                            <button type="button" class="secret-toggle-btn" onclick="toggleInputVisibility('acct-form-token', this)" aria-label="Show token" title="Show/Hide token">
+                                <span class="eye-label">Show</span>
+                            </button>
+                        </div>
+
+                        <label class="form-label" for="acct-form-channels">Channel IDs (space separated)</label>
+                        <input type="text" id="acct-form-channels" class="cfg-input mono" placeholder="123456789012345678 987654321098765432">
+
+                        <label class="form-label" for="acct-form-proxy">Proxy (optional)</label>
+                        <select id="acct-form-proxy" class="cfg-input">
+                            <option value="">None (direct)</option>
+                        </select>
+
+                        <label class="form-checkbox-row">
+                            <input type="checkbox" id="acct-form-enabled" checked>
+                            <span>Enabled in fleet</span>
+                        </label>
+
+                        <div class="proxy-modal-actions">
+                            <button type="button" class="btn-control" onclick="hideAccountForm()">Cancel</button>
+                            <button type="button" id="acct-save-btn" class="btn-control green" onclick="saveAccountForm(this)">Save Account</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Tab (Unified Fleet-Wide Overview) -->
+            <section id="dash" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Fleet Command Center</h1>
+                        <p class="accounts-page-hint">Unified real-time telemetry, Cowoncy totals, account matrix, and live fleet activity across every running account.</p>
+                    </div>
+                    <div class="top-controls" aria-label="Fleet overview controls">
+                        <button type="button" id="dash-check-balance-btn" class="btn-control gold" onclick="fleetAction('cash', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/coins.svg');"></span>
+                            <span class="btn-text">Sync All Balances</span>
+                        </button>
+                        <button type="button" class="btn-control green" onclick="fleetAction('start', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/play.svg');"></span>
+                            <span class="btn-text">Start All</span>
+                        </button>
+                        <button type="button" class="btn-control red" onclick="fleetAction('stop', this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/stop.svg');"></span>
+                            <span class="btn-text">Pause All</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Top Fleet KPI Strip (4 Crimson/Obsidian cards) -->
+                <div class="kpi-grid kpi-grid-fleet">
+                    <div class="kpi-card kpi-card-balance">
+                        <div class="kpi-icon cash">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/coins.svg');"></span>
+                        </div>
+                        <div class="kpi-data kpi-balance-data">
+                            <div class="kpi-balance-header">
+                                <h3>Total Fleet Balance</h3>
+                                <button type="button" id="kpi-check-balance-btn" class="btn-control gold btn-kpi-cash" onclick="fleetAction('cash', this)" title="Send owo cash across all accounts">
+                                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/sync.svg');"></span>
+                                    <span class="btn-text">Check Balance</span>
+                                </button>
+                            </div>
+                            <p id="cash" class="tabular-nums">0</p>
+                            <div class="kpi-meta-line" id="fleetSessionProfit">Session delta: +0</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon gun">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/users.svg');"></span>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Active Nodes</h3>
+                            <p id="fleetActiveNodes" class="tabular-nums">0 / 0</p>
+                            <div class="kpi-pills-row">
+                                <span class="fleet-mini-pill ok" id="fleetNodesFarming">0 Farming</span>
+                                <span class="fleet-mini-pill warn" id="fleetNodesPaused">0 Paused</span>
+                                <span class="fleet-mini-pill danger" id="fleetNodesCaptcha">0 Captcha</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon battle">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/bolt.svg');"></span>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Total Farm Cycles</h3>
+                            <p id="fleetTotalCycles" class="tabular-nums">0</p>
+                            <div class="kpi-meta-line tabular-nums">
+                                <span id="huntsTodayVal">0</span> H &middot;
+                                <span id="battlesTodayVal">0</span> B &middot;
+                                <span id="totalOwOVal">0</span> OwO &middot;
+                                <span id="cpm">0</span> CPM
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon owo">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/shield-halved.svg');"></span>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Quests &amp; Security</h3>
+                            <p class="tabular-nums"><span id="fleetQuestsDone">0 / 0</span> <span class="kpi-sub">Quests</span></p>
+                            <div class="kpi-meta-line tabular-nums" id="fleetCaptchaAlerts">0 Captchas Solved &middot; 0 Alerts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unified Fleet Command Center Matrix -->
+                <div class="panel-card fleet-matrix-card">
+                    <div class="panel-card-header">
+                        <h2>
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/layers.svg'); color: var(--primary);"></span>
+                            Unified Fleet Matrix
+                        </h2>
+                        <span class="quest-timer-badge tabular-nums" id="fleetMatrixCount">0 Accounts</span>
+                    </div>
+                    <div class="fleet-matrix-wrap">
+                        <table class="fleet-matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Status</th>
+                                    <th>Cowoncy</th>
+                                    <th>H / B / O</th>
+                                    <th>Gems &amp; Quests</th>
+                                    <th>Uptime</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fleetMatrixBody">
+                                <tr><td colspan="7" class="empty-state-inline">Waiting for fleet telemetry...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Fleet-Wide Performance Chart & Live Fleet Console -->
+                <div class="charts-row-top" style="padding: 0; margin-top: 20px;">
+                    <div class="chart-box" style="flex:1.4;">
+                        <h3>Fleet Commands / Min Throughput</h3>
+                        <div class="chart-container"><canvas id="lineChart"></canvas></div>
+                    </div>
+                    <div class="chart-box" style="flex:1.2;">
+                        <h3>
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/terminal.svg'); color: var(--primary);"></span>
+                            Live Fleet Console
+                        </h3>
+                        <div id="fleetLiveConsole" class="fleet-live-console">
+                            <div class="empty-state-inline">Waiting for live fleet events...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduler & Quests for Focused Account -->
+                <div class="charts-row-top" style="padding: 0; margin-top: 20px;">
+                    <div class="chart-box" style="flex:1;">
+                        <h3>
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/clock-rotate-left.svg'); color: var(--primary);"></span>
+                            Scheduled Actions
+                        </h3>
+                        <div id="schedulerList">
+                            <div class="empty-state-inline">Waiting for scheduler telemetry...</div>
+                        </div>
+                    </div>
+                    <div id="quest-section" class="chart-box" style="flex:1.6;">
+                        <div class="panel-card-header" style="margin-bottom: 12px;">
+                            <h3 style="margin:0;">
+                                <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/list-check.svg'); color: var(--primary);"></span>
+                                Active Quests
+                            </h3>
+                            <div id="nextQuestTimer" class="quest-timer-badge tabular-nums">Next quest: Waiting...</div>
+                        </div>
+                        <div id="questList" class="quest-grid">
+                            <div class="empty-state-inline">No active quests tracked yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration Tab -->
+            <section id="config" class="view">
+                <!-- Global vs Per-Account Segmented Mode Switcher -->
+                <div id="settings-mode-card" class="settings-mode-card">
+                    <div class="settings-mode-top">
+                        <div class="settings-mode-heading">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/sliders.svg'); color: var(--primary);"></span>
+                            <div>
+                                <h3>Configuration Scope</h3>
+                                <p>Switch between fleet-wide defaults and sparse per-account overrides</p>
+                            </div>
+                        </div>
+                        <div class="segmented-control" role="tablist" aria-label="Configuration mode">
+                            <button type="button" id="mode-btn-global" class="seg-btn active" role="tab" aria-selected="true" onclick="setConfigMode('global')">
+                                Global Settings
+                                <span class="seg-code">global_settings.json</span>
+                            </button>
+                            <button type="button" id="mode-btn-per-account" class="seg-btn" role="tab" aria-selected="false" onclick="setConfigMode('per_account')">
+                                Per-Account Override
+                                <span class="seg-code">&lt;uid&gt;_settings.json</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="settings-mode-notice" class="settings-mode-notice"></div>
+
+                    <div id="cfg-account-controls" class="cfg-account-controls" hidden>
+                        <div class="cfg-account-picker-wrap">
+                            <label class="cfg-account-label" for="config-account-select">Target Account</label>
+                            <div class="cfg-account-select-row">
+                                <select id="config-account-select" class="cfg-account-select" onchange="onConfigAccountChange(this.value)"></select>
+                                <span id="cfg-account-status-badge" class="scope-badge global">Global</span>
+                            </div>
+                        </div>
+                        <div class="cfg-account-pills" id="cfg-account-pills"></div>
+                        <button type="button" id="btn-reset-account-global" class="btn-control red" onclick="resetAccountToGlobal(this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/rotate.svg');"></span>
+                            <span class="btn-text">Reset Account to Global</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cfg-layout">
+                    <aside class="cfg-sidebar">
+                        <div class="cfg-sidebar-head">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/layers.svg');"></span>
+                            <span id="cfg-sections-count">Sections</span>
+                        </div>
+                        <nav id="config-nav-list" class="cfg-nav"></nav>
+                    </aside>
+
+                    <div class="cfg-main">
+                        <div class="cfg-toolbar">
+                            <div class="cfg-search-box">
+                                <span class="icon-svg cfg-search-icon" style="--icon: url('/static/assets/neura_icons/sliders.svg');"></span>
+                                <input type="search" id="config-search" class="cfg-search-input" placeholder="Filter settings by name, key, or section..." autocomplete="off" spellcheck="false">
+                                <button type="button" class="cfg-search-clear" id="config-search-clear" onclick="clearConfigSearch()" title="Clear search" hidden>&times;</button>
+                            </div>
+                            <div class="cfg-toolbar-actions">
+                                <button type="button" class="btn-control" onclick="discardChanges()">Reset Edits</button>
+                                <button type="button" id="cfg-save-btn-top" class="cfg-save-btn btn-control green" onclick="saveAllConfigs(this)">
+                                    <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/floppy-disk.svg');"></span>
+                                    <span class="btn-text">Save Changes</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="config-panel-header" class="cfg-panel-header">
+                            <div id="config-panel-titles"></div>
+                        </div>
+
+                        <div id="settings-grid" class="cfg-settings-panel">
+                            <div class="skeleton-card"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Proxies Tab -->
+            <section id="proxies" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Proxy Pool</h1>
+                        <p class="accounts-page-hint">Optional per-account proxies. Bulk paste supported — one proxy per line.</p>
+                    </div>
+                </div>
+
+                <div class="proxy-stats-bar">
+                    <div class="proxy-stat-card"><span id="proxy-stat-total" class="tabular-nums">0</span><label>Total</label></div>
+                    <div class="proxy-stat-card"><span id="proxy-stat-enabled" class="tabular-nums">0</span><label>Enabled</label></div>
+                    <div class="proxy-stat-card ok"><span id="proxy-stat-healthy" class="tabular-nums">0</span><label>Healthy</label></div>
+                    <div class="proxy-stat-card"><span id="proxy-stat-assigned" class="tabular-nums">0</span><label>Assigned</label></div>
+                    <div class="proxy-stat-card"><span id="proxy-stat-free" class="tabular-nums">0</span><label>Free</label></div>
+                </div>
+
+                <div class="proxy-toolbar">
+                    <button type="button" class="btn-control green" onclick="showAddProxyModal()">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/plus.svg');"></span>
+                        <span class="btn-text">Add Proxy</span>
+                    </button>
+                    <button type="button" class="btn-control" onclick="testAllProxies(this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/rotate.svg');"></span>
+                        <span class="btn-text">Test All</span>
+                    </button>
+                    <button type="button" class="btn-control gold" onclick="autoAssignProxies(this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/sync.svg');"></span>
+                        <span class="btn-text">Auto-Assign</span>
+                    </button>
+                    <button type="button" class="btn-control red" onclick="deleteFailedProxies(this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/warning.svg');"></span>
+                        <span class="btn-text">Delete Failed</span>
+                    </button>
+                    <button type="button" class="btn-control red" onclick="deleteAllProxies(this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/minus.svg');"></span>
+                        <span class="btn-text">Delete All</span>
+                    </button>
+                </div>
+
+                <div class="proxy-bulk-panel">
+                    <label class="form-label" for="proxy-bulk-text">Bulk Import (host:port, user:pass@host:port, socks5://...)</label>
+                    <textarea id="proxy-bulk-text" class="proxy-bulk-textarea" rows="5" placeholder="1.2.3.4:1080&#10;user:pass@5.6.7.8:8080&#10;socks5://host:1080"></textarea>
+                    <button type="button" class="btn-control green" onclick="bulkImportProxies(this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/plus.svg');"></span>
+                        <span class="btn-text">Import Proxies</span>
+                    </button>
+                    <div id="proxy-bulk-result" class="proxy-bulk-result"></div>
+                </div>
+
+                <div class="proxy-table-wrap">
+                    <table class="proxy-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Label</th>
+                                <th>Type</th>
+                                <th>Endpoint</th>
+                                <th>Status</th>
+                                <th>Assigned</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="proxy-table-body">
+                            <tr><td colspan="7" class="no-data">Loading proxies...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="proxy-add-modal" class="proxy-modal" role="dialog" aria-modal="true" aria-labelledby="proxy-add-title">
+                    <div class="proxy-modal-inner">
+                        <h3 id="proxy-add-title">Add Proxy</h3>
+                        <label class="form-label" for="proxy-add-line">Proxy Endpoint</label>
+                        <input type="text" id="proxy-add-line" class="cfg-input mono" placeholder="user:pass@host:port or socks5://...">
+                        <div class="proxy-modal-actions">
+                            <button type="button" class="btn-control" onclick="hideAddProxyModal()">Cancel</button>
+                            <button type="button" class="btn-control green" onclick="addSingleProxy(this)">Add Proxy</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Tab -->
+            <section id="security" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Security &amp; Captcha Queue</h1>
+                        <p class="accounts-page-hint">Monitor captcha events, alerts, and resolve pending manual verifications.</p>
+                    </div>
+                    <div class="top-controls">
+                        <button type="button" class="btn-control" onclick="testSecurity(this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/flask.svg');"></span>
+                            <span class="btn-text">Test Signals</span>
+                        </button>
+                        <button type="button" class="btn-control green" onclick="resumeBot(this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/play.svg');"></span>
+                            <span class="btn-text">Resume Account</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="securityAlert" class="alert-box" style="display:none; margin-bottom: 20px;">
+                    <div class="alert-msg">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/warning.svg');"></span>
+                        Security Triggered: Account Paused
+                    </div>
+                    <div id="captchaMsg" class="alert-detail mono"></div>
+                </div>
+
+                <div id="security-captcha-solver-section" class="panel-card" style="display:none; margin-bottom: 20px;">
+                    <div class="panel-card-header">
+                        <h2>
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/shield-halved.svg'); color: var(--primary);"></span>
+                            Manual Verification
+                        </h2>
+                    </div>
+                    <div id="hcaptcha-container" style="margin-bottom:16px; min-height:100px; display:flex; align-items:center; justify-content:center;">
+                        <div class="empty-state-inline">Use the Solve button on a pending captcha card below to open the verification popup.</div>
+                    </div>
+                    <div style="display:flex; gap:10px; justify-content:flex-end;">
+                        <button type="button" class="btn-control" onclick="cancelEmbeddedCaptcha()">Close Popup</button>
+                    </div>
+                </div>
+
+                <div class="security-stats-container">
+                    <h2 class="sec-grid-title">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/users.svg');"></span>
+                        Account Security Matrix
+                    </h2>
+                    <div id="security-accounts-grid" class="security-accounts-grid">
+                        <div class="no-data">Scanning active accounts...</div>
+                    </div>
+                    <h2 class="sec-grid-title" style="margin-top: 28px;">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/bell.svg');"></span>
+                        Pending Captcha Queue
+                    </h2>
+                    <div id="captcha-cards-container">
+                        <div class="no-data">No pending captchas in queue.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Tab -->
+            <section id="history" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Session History &amp; Analytics</h1>
+                        <p class="accounts-page-hint">Filter lifetime totals, session activity distribution, and Cowoncy growth.</p>
+                    </div>
+                    <div class="history-filters">
+                        <input type="date" id="historyStartDate" class="field-input" onchange="loadHistory()">
+                        <span class="history-range-sep">to</span>
+                        <input type="date" id="historyEndDate" class="field-input" onchange="loadHistory()">
+                        <select id="session-select" class="session-select" onchange="renderCharts()">
+                            <option value="all">ALL SESSIONS IN RANGE</option>
+                        </select>
+                        <button type="button" class="btn-control" onclick="loadHistory(this)">
+                            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/sync.svg');"></span>
+                            <span class="btn-text">Refresh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="kpi-card analytics-kpi">
+                        <div class="analytics-kpi-lbl"><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/layers.svg');"></span> Total Sessions</div>
+                        <div id="total-sessions" class="analytics-kpi-val tabular-nums" style="color:var(--primary);">0</div>
+                    </div>
+                    <div class="kpi-card analytics-kpi">
+                        <div class="analytics-kpi-lbl"><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/gun.svg');"></span> All-Time Hunts</div>
+                        <div id="total-hunts" class="analytics-kpi-val tabular-nums" style="color:var(--success);">0</div>
+                    </div>
+                    <div class="kpi-card analytics-kpi">
+                        <div class="analytics-kpi-lbl"><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/battle-net.svg');"></span> All-Time Battles</div>
+                        <div id="total-battles" class="analytics-kpi-val tabular-nums" style="color:#38BDF8;">0</div>
+                    </div>
+                    <div class="kpi-card analytics-kpi">
+                        <div class="analytics-kpi-lbl"><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/terminal.svg');"></span> Total Commands</div>
+                        <div id="total-cmds" class="analytics-kpi-val tabular-nums">0</div>
+                    </div>
+                    <div class="kpi-card analytics-kpi">
+                        <div class="analytics-kpi-lbl"><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/shield-halved.svg');"></span> Captchas Solved</div>
+                        <div id="totalCaptchasSolved" class="analytics-kpi-val tabular-nums" style="color:#A855F7;">0</div>
+                    </div>
+                </div>
+
+                <div class="charts-row-top">
+                    <div class="chart-box">
+                        <h3><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/chart-column.svg');"></span> Session Performance Timeline</h3>
+                        <div class="chart-container"><canvas id="sessionChart"></canvas></div>
+                    </div>
+                    <div class="chart-box">
+                        <h3><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/chart-pie.svg');"></span> Activity Distribution</h3>
+                        <div class="chart-container" style="display:flex; justify-content:center; align-items:center;">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-row-bottom">
+                    <div class="chart-box" style="flex:2;">
+                        <h3><span class="icon-svg" style="--icon: url('/static/assets/neura_icons/money.svg');"></span> Cash Growth Over Time</h3>
+                        <div class="chart-container"><canvas id="cashHistoryChart"></canvas></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terminal Tab -->
+            <section id="logs" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Live Terminal</h1>
+                        <p class="accounts-page-hint">Streaming command, system, and security log output for the selected account.</p>
+                    </div>
+                    <button type="button" class="btn-control" onclick="update(true, this)">
+                        <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/rotate.svg');"></span>
+                        <span class="btn-text">Reload Logs</span>
+                    </button>
+                </div>
+                <div id="term" class="terminal-window">
+                    <div class="empty-state-inline">Waiting for log events...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Quick Control Bar (uses valid /api/control actions) -->
+    <div class="mobile-control-panel" id="mobileControls">
+        <button type="button" class="mobile-btn green" onclick="action('start', this)" title="Start Bot" aria-label="Start Bot">
+            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/play.svg');"></span>
+        </button>
+        <button type="button" class="mobile-btn red" onclick="action('stop', this)" title="Stop Bot" aria-label="Stop Bot">
+            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/stop.svg');"></span>
+        </button>
+        <button type="button" class="mobile-btn gold" onclick="action('cash', this)" title="Check Cash" aria-label="Check Cash">
+            <span class="icon-svg" style="--icon: url('/static/assets/neura_icons/money.svg');"></span>
+        </button>
+    </div>
+
+    <script src="/static/js/core.js?v=2.6.0"></script>
+    <script src="/static/js/navigation.js?v=2.6.0"></script>
+    <script src="/static/js/accounts.js?v=2.6.0"></script>
+    <script src="/static/js/proxies.js?v=2.6.0"></script>
+    <script src="/static/js/security.js?v=2.6.0"></script>
+    <script src="/static/js/config.js?v=2.6.0"></script>
+    <script src="/static/js/dashboard.js?v=2.6.0"></script>
+    <script src="/static/js/history.js?v=2.6.0"></script>
+    <script src="/static/js/init.js?v=2.6.0"></script>
+</body>
+
+</html>

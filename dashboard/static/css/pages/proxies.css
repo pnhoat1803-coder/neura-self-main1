@@ -1,0 +1,78 @@
+/*
+ * This file is part of NeuraSelf-UwU.
+ * Copyright (c) 2025-Present Routo
+ */
+
+.proxy-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.proxy-stat-card {
+    background: linear-gradient(160deg, #16131D 0%, #110F16 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.proxy-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(225, 29, 72, 0.14);
+}
+
+.proxy-stat-card span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.proxy-stat-card.ok span {
+    color: var(--success);
+}
+
+.proxy-stat-card label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.proxy-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.proxy-bulk-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.proxy-bulk-textarea {
+    width: 100%;
+    min-height: 108px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    margin: 8px 0 12px;
+    resize: vertical;
+}
+
+.proxy-bulk-result {
+    margin-top: 10px;
+    font-size: 0.82rem;
+}
+
+.proxy-bulk-ok { color: var(--success); }
+.proxy-bulk-err { color: var(--warning); margin-top: 6px; }

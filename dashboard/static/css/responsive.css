@@ -1,0 +1,175 @@
+/*
+ * This file is part of NeuraSelf-UwU.
+ * Copyright (c) 2025-Present Routo
+ */
+
+@media (max-width: 1100px) {
+    .fleet-health-strip .fleet-pill-label {
+        display: none;
+    }
+    .charts-row-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .cfg-layout {
+        grid-template-columns: 1fr;
+    }
+    .cfg-sidebar {
+        max-height: none;
+    }
+    .cfg-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .cfg-nav-item {
+        width: auto;
+        padding: 7px 12px;
+    }
+    .cfg-nav-item .cfg-nav-hint {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar-fixed {
+        padding: 0 12px;
+        height: 56px;
+        gap: 8px;
+    }
+    .sidebar-collapse-btn {
+        display: none;
+    }
+    .dash-logo-text {
+        font-size: 0.92rem;
+    }
+    .top-bar-center {
+        display: none;
+    }
+    .account-name-display {
+        max-width: 118px;
+        font-size: 0.7rem;
+    }
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: min(290px, 86vw);
+        height: 100vh;
+        margin-top: 0;
+        z-index: 1001;
+        transition: left 0.25s ease;
+        padding: 18px 14px;
+    }
+    .sidebar.active {
+        left: 0;
+    }
+    .sidebar .brand {
+        display: flex;
+    }
+    .mobile-sidebar-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .content-area {
+        padding: 72px 14px 92px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .kpi-card {
+        padding: 14px;
+        gap: 12px;
+    }
+    .kpi-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .kpi-data p {
+        font-size: 1.25rem;
+    }
+
+    .charts-row-top,
+    .charts-row-bottom {
+        flex-direction: column;
+        padding: 0 !important;
+    }
+
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        padding: 0 !important;
+        gap: 10px;
+    }
+
+    .terminal-window {
+        height: 380px !important;
+        padding: 12px;
+    }
+
+    .cfg-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cfg-toolbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .cfg-account-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .account-config-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .account-config-actions {
+        justify-content: flex-end;
+    }
+
+    .proxy-stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #floating-save-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        bottom: -140px;
+    }
+    #floating-save-bar.visible {
+        bottom: 78px;
+    }
+    .save-bar-btns {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 560px) {
+    .cfg-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .cfg-range-pair {
+        grid-template-columns: 1fr;
+    }
+    .kpi-grid,
+    .analytics-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .proxy-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

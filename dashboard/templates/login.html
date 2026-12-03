@@ -1,0 +1,566 @@
+<!--
+  This file is part of NeuraSelf-UwU.
+  Copyright (c) 2025-Present Routo
+
+  NeuraSelf-UwU is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  You should have received a copy of the GNU General Public License
+  along with NeuraSelf-UwU. If not, see <https://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NeuraSelf — Sign In</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/static/assets/neura.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-canvas: #08080B;
+            --bg-surface: #0C0B10;
+            --bg-card: rgba(19, 17, 24, 0.9);
+            --bg-input: #0D0B12;
+            --border: rgba(239, 68, 68, 0.18);
+            --border-focus: rgba(244, 63, 94, 0.56);
+            --accent: #E11D48;
+            --accent-hover: #F43F5E;
+            --accent-deep: #9F1239;
+            --success: #10B981;
+            --danger: #FF2A4B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #A1A1AA;
+            --text-muted: #71717A;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            width: 100%;
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(225, 29, 72, 0.14) 0%, transparent 44%),
+                radial-gradient(circle at 82% 84%, rgba(159, 18, 57, 0.16) 0%, transparent 48%);
+        }
+
+        /* Subtle breathing crimson ambient aura behind card */
+        .auth-aura {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-aura::before {
+            content: '';
+            width: 560px;
+            height: 560px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(225, 29, 72, 0.24) 0%,
+                rgba(159, 18, 57, 0.12) 38%,
+                rgba(8, 8, 11, 0) 72%
+            );
+            filter: blur(28px);
+            animation: auraBreathe 6.5s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes auraBreathe {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 0.72;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardRise {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes statusPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+            }
+        }
+
+        .auth-shell {
+            width: 100%;
+            max-width: 428px;
+            position: relative;
+            z-index: 1;
+            animation: cardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .auth-card {
+            position: relative;
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px 32px 30px;
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.65),
+                0 0 32px rgba(225, 29, 72, 0.14),
+                0 1px 0 rgba(255, 255, 255, 0.04) inset;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #F43F5E, transparent);
+            opacity: 0.85;
+        }
+
+        .auth-card.success {
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.65),
+                0 0 36px rgba(16, 185, 129, 0.22);
+        }
+
+        .auth-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .auth-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            padding: 7px;
+            background: rgba(225, 29, 72, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.42);
+            box-shadow: 0 0 24px rgba(225, 29, 72, 0.26);
+            object-fit: contain;
+            margin-bottom: 14px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .auth-card:hover .auth-logo {
+            transform: scale(1.04);
+        }
+
+        .auth-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .auth-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-feedback-slot {
+            min-height: 42px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-error {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 42, 75, 0.12);
+            border: 1px solid rgba(255, 42, 75, 0.4);
+            color: #FDA4AF;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .auth-error.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-field {
+            margin-bottom: 18px;
+        }
+
+        .auth-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
+        }
+
+        .auth-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .auth-input.has-toggle {
+            padding-right: 44px;
+        }
+
+        .auth-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .auth-input:focus {
+            border-color: var(--border-focus);
+            background: #120F19;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2), 0 0 16px rgba(225, 29, 72, 0.14);
+        }
+
+        .pw-toggle {
+            position: absolute;
+            right: 6px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .pw-toggle:hover {
+            color: var(--text-primary);
+            background: rgba(244, 63, 94, 0.14);
+        }
+
+        .auth-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 46px;
+            margin-top: 8px;
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            border-radius: 11px;
+            background: linear-gradient(135deg, #E11D48 0%, #9F1239 100%);
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 0.94rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 26px rgba(225, 29, 72, 0.28);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+        }
+
+        .auth-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.24) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-20deg);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .auth-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(244, 63, 94, 0.38);
+        }
+
+        .auth-btn:hover:not(:disabled)::after {
+            left: 140%;
+        }
+
+        .auth-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .auth-btn.success-btn {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
+            color: #FFFFFF;
+        }
+
+        .auth-footer {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .auth-status-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--success);
+        }
+
+        .auth-status-dot::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: statusPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .auth-card.shake {
+            animation: shake 0.35s ease;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 28px 20px 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .auth-aura::before,
+            .auth-shell,
+            .auth-status-dot::before,
+            .auth-card.shake {
+                animation: none !important;
+            }
+            .auth-btn::after {
+                display: none;
+            }
+            * {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-aura" aria-hidden="true"></div>
+    <div class="auth-shell">
+        <div class="auth-card" id="card">
+            <div class="auth-brand">
+                <img src="/static/assets/neuralogo.png" alt="NeuraSelf" class="auth-logo">
+                <h1 class="auth-title">NeuraSelf Dashboard</h1>
+                <p class="auth-subtitle">Sign in to manage fleet telemetry and configuration</p>
+            </div>
+
+            <div class="auth-feedback-slot" aria-live="polite">
+                <div class="auth-error" id="error-display" role="alert"></div>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="auth-field">
+                    <label class="auth-label" for="username">Username</label>
+                    <div class="auth-input-wrap">
+                        <input type="text" id="username" class="auth-input" placeholder="Enter username" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label class="auth-label" for="password">Password</label>
+                    <div class="auth-input-wrap">
+                        <input type="password" id="password" class="auth-input has-toggle" placeholder="Enter password" required autocomplete="current-password">
+                        <button type="button" class="pw-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show password">
+                            <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg id="eyeClosedIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="auth-btn">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <span class="auth-status-dot">Local Dashboard Ready</span>
+                <span>NeuraSelf v2.6.0 (b260)</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const pwInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('togglePasswordBtn');
+            const eyeOpen = document.getElementById('eyeOpenIcon');
+            const eyeClosed = document.getElementById('eyeClosedIcon');
+
+            if (toggleBtn && pwInput) {
+                toggleBtn.addEventListener('click', function () {
+                    const isHidden = pwInput.type === 'password';
+                    pwInput.type = isHidden ? 'text' : 'password';
+                    eyeOpen.style.display = isHidden ? 'none' : 'block';
+                    eyeClosed.style.display = isHidden ? 'block' : 'none';
+                    toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+                    toggleBtn.setAttribute('title', isHidden ? 'Hide password' : 'Show password');
+                });
+            }
+
+            const form = document.getElementById('loginForm');
+            const errEl = document.getElementById('error-display');
+            const btn = document.getElementById('loginBtn');
+            const card = document.getElementById('card');
+            let submitting = false;
+
+            function showError(msg) {
+                errEl.textContent = msg;
+                errEl.classList.add('visible');
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+            }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (submitting) return;
+
+                const username = document.getElementById('username').value.trim();
+                const password = pwInput.value;
+
+                if (!username || !password) {
+                    showError('Username and password are required.');
+                    return;
+                }
+
+                submitting = true;
+                btn.disabled = true;
+                btn.textContent = 'Signing in...';
+                errEl.classList.remove('visible');
+
+                try {
+                    const res = await fetch('/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        card.classList.add('success');
+                        btn.textContent = 'Access Granted';
+                        btn.classList.add('success-btn');
+                        setTimeout(() => { window.location.href = '/'; }, 450);
+                    } else {
+                        submitting = false;
+                        btn.disabled = false;
+                        btn.textContent = 'Sign In';
+                        showError(data.error || 'Invalid credentials');
+                    }
+                } catch (_err) {
+                    submitting = false;
+                    btn.disabled = false;
+                    btn.textContent = 'Sign In';
+                    showError('Unable to reach dashboard server.');
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
