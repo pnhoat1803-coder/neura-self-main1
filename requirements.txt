@@ -1,0 +1,12 @@
+discord.py-self @ git+https://github.com/dolfies/discord.py-self@20ae80b398ec83fa272f0a96812140e14868c88
+aiohttp==3.12.15
+aiohttp-socks==0.10.1
+Flask==2.3.0
+rich==14.2.0
+requests==2.31.0
+plyer==2.1.0
+playsound3==3.3.0
+numpy
+pillow
+onnxruntime
+curl_cffi
